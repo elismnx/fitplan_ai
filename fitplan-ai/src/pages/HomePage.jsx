@@ -5,17 +5,17 @@ import { generatePlan } from '../utils/anthropicClient';
 import './HomePage.css';
 
 export default function HomePage() {
+  const { userStats, setUserStats, setPlan } = usePlan();
   const [form, setForm] = useState({
-    age: '',
-    weight: '',
-    height: '',
-    gender: 'male',
-    activity: 'moderately active',
-    goal: 'lose weight',
+    age: userStats?.age || '',
+    weight: userStats?.currentWeight || '',
+    height: userStats?.height || '',
+    gender: userStats?.gender || 'male',
+    activity: userStats?.activity || 'moderately active',
+    goal: userStats?.goal || 'lose weight',
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const { setUserStats, setPlan } = usePlan();
   const navigate = useNavigate();
 
   const calculateStats = (formData) => {
@@ -72,8 +72,9 @@ export default function HomePage() {
 
     try {
       const stats = calculateStats(form);
-      const result = await generatePlan(stats);
-      setUserStats(stats);
+      const fullStats = { ...userStats, ...stats };
+      const result = await generatePlan(fullStats);
+      setUserStats(fullStats);
       setPlan(result);
       navigate('/results');
     } catch (err) {
@@ -94,6 +95,7 @@ export default function HomePage() {
         <p>Your personalized diet & workout plan</p>
       </header>
 
+      <button className="btn-secondary back-btn" onClick={() => navigate('/')}>← Edit Profile</button>
       <form onSubmit={handleSubmit} className="form-card card">
         <h2>Tell us about yourself</h2>
 
@@ -169,6 +171,13 @@ export default function HomePage() {
           {loading ? 'Generating your plan...' : 'Generate My Plan →'}
         </button>
       </form>
+      <button
+        className="btn-secondary"
+        style={{ marginTop: '1rem' }}
+        onClick={() => navigate('/dashboard')}
+      >
+        📊 Go to Dashboard
+      </button>
     </div>
   );
 }

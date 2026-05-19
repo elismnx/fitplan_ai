@@ -28,6 +28,94 @@
   padding: 8px 16px;
 }
 
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #818cf8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-info h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.profile-info p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 4px 0 10px;
+}
+
+.goal-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.weight-journey {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface2);
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  margin-left: auto;
+}
+
+.weight-point {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.weight-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.weight-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.weight-value.target {
+  color: var(--primary-light);
+}
+
+.weight-arrow {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+
+.weight-diff {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--success);
+  margin-left: 4px;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -105,6 +193,18 @@
   margin-bottom: 8px;
 }
 
+.meal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.meal-time {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
 .meal-card p {
   color: var(--text-muted);
   line-height: 1.7;
@@ -144,6 +244,35 @@
   font-weight: 600;
 }
 
+.intensity-badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.intensity-low {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.intensity-moderate {
+  background: rgba(234, 179, 8, 0.15);
+  color: #eab308;
+}
+
+.intensity-high {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.rest-day {
+  opacity: 0.7;
+  border-left: 3px solid var(--primary);
+}
+
 .workout-type {
   color: var(--primary-light), font-size 14px;
   font-weight: 500;
@@ -160,6 +289,14 @@
 }
 
 @media (max-width: 500px) {
+  .weight-journey {
+    margin-left: 0;
+    width: 100%;
+  }
+  .profile-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .stats-grid {
     grid-template-columns: 1fr;
   }

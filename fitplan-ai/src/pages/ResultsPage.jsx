@@ -28,9 +28,45 @@ export default function ResultsPage() {
     <div className="results-page">
       <header className="results-header">
         <button className="btn-secondary back-btn" onClick={() => navigate('/')}>← Back</button>
+        <button
+          className="btn-secondary"
+          onClick={() => navigate('/dashboard')}
+          style={{ marginLeft: 'auto' }}
+        >
+          📊 My Dashboard
+        </button>
         <h1>Your FitPlan</h1>
         <p>Personalized for {userStats.goal}</p>
       </header>
+
+      <div className="profile-summary card">
+        <div className="profile-avatar">
+          {userStats.name.charAt(0).toUpperCase()}
+        </div>
+        <div className="profile-info">
+          <h2>{userStats.name}</h2>
+          <p>{userStats.age} years • {userStats.gender} • {userStats.height}cm</p>
+          <div className="goal-row">
+            <span className="tag">🎯 Goal: {userStats.goal}</span>
+            <span className="tag">📅 {userStats.weeksToGoal} weeks</span>
+            <span className="tag">🏋️ {userStats.fitnessLevel}</span>
+          </div>
+        </div>
+        <div className="weight-journey">
+          <div className="weight-point">
+            <span className="weight-label">Start</span>
+            <span className="weight-value">{userStats.currentWeight}kg</span>
+          </div>
+          <div className="weight-arrow">→</div>
+          <div className="weight-point">
+            <span className="weight-label">Target</span>
+            <span className="weight-value target">{userStats.targetWeight}kg</span>
+          </div>
+          <div className="weight-diff">
+            {userStats.weightDifference > 0 ? '+' : ''}{userStats.weightDifference}kg
+          </div>
+        </div>
+      </div>
 
       <div className="stats-grid">
         <div className="stat-card card">
@@ -88,11 +124,16 @@ export default function ResultsPage() {
         <div className="tab-content">
           {plan.diet.map((meal, i) => (
             <div key={i} className="meal-card card">
-              <h3>{meal.meal}</h3>
+              <div className="meal-header">
+                <h3>{meal.meal}</h3>
+                {meal.time && <span className="meal-time">🕐 {meal.time}</span>}
+              </div>
               <p>{meal.foods}</p>
               <div className="tags">
                 <span className="tag">🔥 {meal.calories} kcal</span>
                 <span className="tag">🥩 {meal.protein}g protein</span>
+                {meal.carbs && <span className="tag">🌾 {meal.carbs}g carbs</span>}
+                {meal.fat && <span className="tag">🫙 {meal.fat}g fat</span>}
               </div>
             </div>
           ))}
@@ -110,17 +151,23 @@ export default function ResultsPage() {
       {activeTab === 'workout' && (
         <div className="tab-content">
           {plan.workout.map((day, i) => (
-            <div key={i} className="workout-card card">
+            <div
+              key={i}
+              className={`workout-card card ${day.intensity === 'none' ? 'rest-day' : ''}`}
+            >
               <div className="workout-header">
                 <h3>{day.day}</h3>
-                <span className="tag">{day.duration}</span>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                  {day.intensity && day.intensity !== 'none' && (
+                    <span className={`intensity-badge intensity-${day.intensity}`}>
+                      {day.intensity}
+                    </span>
+                  )}
+                  <span className="tag">{day.duration}</span>
+                </div>
               </div>
               <p className="workout-type">{day.type}</p>
-              <ul>
-                {day.exercises.map((ex, j) => (
-                  <li key={j}>{ex}</li>
-                ))}
-              </ul>
+              <ul>{day.exercises.map((ex, j) => <li key={j}>{ex}</li>)}</ul>
             </div>
           ))}
         </div>
